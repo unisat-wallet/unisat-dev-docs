@@ -104,7 +104,12 @@ jspm_packages/
 .tern-port
 
 generated
+# Local editor and AI assistant settings
 .vscode
+.idea/
+.cursor/
+.claude/
+.codex/
 
 conf
 Data
