@@ -15,6 +15,15 @@ Maintain REST API definitions in `specs/openapi/`. Register new modules in the
 title and sidebar label, and `x-doc-notes` for additional Markdown. Set
 `deprecated: true` to hide the operation from **All Open API Endpoints**.
 
+Maintain sidebar labels, order, and nested groups in `docs/sidebars.yaml`.
+An entry with `type: api` and `module: inscription-indexer` expands into the
+generated API overview and endpoints; its `label` controls the sidebar name.
+Reorder entries or wrap them in `type: category` entries with `items` to group
+them. Optional `items` on an API entry can arrange its endpoints using full
+document IDs. `tools/build-config.yaml` registers Swagger modules; its order
+does not control the sidebar. Navigation changes take effect on the next
+`npm start` or `npm run build`.
+
 Edit Wallet API Markdown directly in `specs/wallet-api/`. Edit guides and release notes in `docs/open-api/`, and support pages in `docs/developer-support/`.
 
 Keep CLI guide images and videos in `docs/open-api/assets/cli/` and API

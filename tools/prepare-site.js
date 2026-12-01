@@ -10,7 +10,7 @@ const cliAssets = path.resolve("docs/open-api/assets/cli");
 fs.rmSync(".generated/docs", { recursive: true, force: true });
 fs.cpSync("docs", ".generated/docs", {
   recursive: true,
-  filter: (source) => path.resolve(source) !== cliAssets,
+  filter: (source) => path.resolve(source) !== cliAssets && path.resolve(source) !== path.resolve("docs/sidebars.yaml"),
 });
 fs.cpSync("specs/wallet-api", ".generated/docs/wallet-api", { recursive: true });
 
