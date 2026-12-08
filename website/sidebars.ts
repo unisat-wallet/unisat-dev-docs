@@ -95,6 +95,7 @@ const sidebars: SidebarsConfig = {
           type: "category",
           label: "Release Notes",
           items: [
+            { type: "doc", id: "open-api/CHANGELOG", label: "Changelog" },
             "open-api/release-notes/2026-01-13-brc20-phrase2-upgrade",
             "open-api/release-notes/2025-11-28-btc-v29-upgrade",
           ],

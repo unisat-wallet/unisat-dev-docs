@@ -110,9 +110,17 @@ Invalid API Key
 #### Description
 Returns paginated inscription events with transfer flag, inscription id and number, address, content fields for mint events, transaction data, satoshi value, timestamp, and block metadata. Use it for indexer backfills, activity feeds, or monitoring; end=0 may include mempool-visible data that is not final.
 
+#### API Changes
+
+**Effective 2026-12-16 08:00 UTC**
+
+- Each request must query one height: `start` must be greater than 0 and `end` must equal `start + 1`. Requests with `end=0` or a range spanning multiple heights are not accepted.
+- To query mempool events, set `start` to the configured mempool height and `end` to that height plus 1. The default values are `4194303` and `4194304`.
+- The response no longer includes `contentBody`.
+
 #### Parameters
-- `start` (query, integer) **(required)**: Start blockheight
-- `end` (query, integer) **(required)**: End blockheight (0 represents the inclusion of mempool data.)
+- `start` (query, integer) **(required)**: Start block height. Must be greater than 0.
+- `end` (query, integer) **(required)**: Exclusive end block height. Must equal start + 1; end=0 is not accepted.
 - `cursor` (query, integer) **(required)**: Start offset
 - `size` (query, integer) **(required)**: Number of items returned
 
@@ -129,7 +137,7 @@ Successful operation
     - `inscriptionId` (string):
     - `inscriptionNumber` (integer):
     - `address` (string): current address
-    - `contentBody` (string): only present when it's a mint event
+    - `contentBody` (string): This field is no longer returned from 2026-12-16 08:00 UTC.
     - `contentType` (string): only present when it's a mint event
     - `inSatoshi` (integer): total input satoshi in tx
     - `outSatoshi` (integer): total output satoshi in tx
