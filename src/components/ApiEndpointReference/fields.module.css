@@ -1,0 +1,309 @@
+.frame {
+  --table-border: var(--docs-border);
+  --table-surface: var(--docs-canvas);
+  margin: 0.65rem 0 1.3rem;
+  overflow: hidden;
+  border: 1px solid var(--table-border);
+  border-radius: var(--docs-panel-radius);
+  background: var(--table-surface);
+}
+
+.frame .table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.fieldColumn {
+  width: 36%;
+}
+
+.typeColumn {
+  width: 22%;
+}
+
+.table thead tr,
+.table tbody tr {
+  border: 0;
+}
+
+.table thead tr {
+  background-color: var(--docs-surface);
+}
+
+.table tbody tr:nth-child(n) {
+  background: transparent;
+}
+
+.table th,
+.table td {
+  padding: 0.48rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--table-border);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.table th + th,
+.table th + td,
+.table td + td {
+  border-inline-start: 1px solid var(--table-border);
+}
+
+.table thead th {
+  color: var(--docs-heading);
+  font-weight: 650;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table .fieldName,
+.table .type {
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.table .fieldName {
+  display: block;
+  color: var(--ifm-font-color-base);
+  font-weight: 550;
+}
+
+.schemaFrame {
+  --schema-neutral-surface: var(--docs-hover);
+  --schema-tree-surface: color-mix(in srgb, var(--docs-code-keyword) 9%, var(--docs-surface));
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+.schemaFrame:focus-visible {
+  outline: 2px solid var(--docs-focus);
+  outline-offset: 2px;
+}
+
+.frame .schemaTable {
+  --schema-token-surface: var(--schema-neutral-surface);
+  --schema-pad-block: 0.625rem;
+  --schema-pad-inline: 0.875rem;
+  --tree-step: 1.125rem;
+  --tree-disclosure: 1rem;
+  --tree-chevron-size: 0.45rem;
+  min-inline-size: 30rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.schemaTable .fieldColumn {
+  width: 34%;
+}
+
+.schemaTable .typeColumn {
+  width: max(14%, 6.375rem);
+}
+
+.schemaTable :is(th, td) {
+  padding: var(--schema-pad-block) var(--schema-pad-inline);
+  vertical-align: middle;
+}
+
+.schemaTable thead th {
+  font-weight: 600;
+}
+
+.schemaTable .fieldName {
+  font: 500 1rem/1.5 var(--ifm-font-family-base);
+}
+
+.frame .schemaTable .type {
+  color: inherit;
+  font-size: inherit;
+}
+
+.frame .schemaTable .required {
+  margin-block-start: 0;
+  margin-inline-start: 0.4rem;
+  background: var(--schema-token-surface);
+  color: inherit;
+  vertical-align: middle;
+}
+
+.schemaTable .schemaFieldCell {
+  padding-inline-start: calc(var(--schema-pad-inline) + var(--tree-disclosure) + var(--tree-depth, 0) * var(--tree-step));
+}
+
+.schemaTable tbody tr[data-collapsible] {
+  --tree-tint: calc(100% / (1 + var(--tree-depth, 0) * 0.65));
+  background-color: color-mix(in srgb, var(--schema-tree-surface) var(--tree-tint), var(--table-surface));
+}
+
+.schemaTable .schemaFieldCell > .fieldName {
+  display: inline;
+}
+
+.treeToggle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: calc(var(--tree-disclosure) - var(--tree-chevron-size));
+  max-inline-size: calc(100% + var(--tree-disclosure));
+  margin-inline-start: calc(-1 * var(--tree-disclosure));
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.treeToggle:hover .fieldName {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.treeToggle:focus-visible {
+  outline: 2px solid var(--docs-focus);
+  outline-offset: 1px;
+}
+
+.treeChevron {
+  flex: none;
+  inline-size: var(--tree-chevron-size);
+  block-size: var(--tree-chevron-size);
+  margin-block-start: 0.48rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.treeChevron:dir(rtl) {
+  transform: rotate(135deg);
+}
+
+.treeToggle[aria-expanded="true"] .treeChevron {
+  transform: rotate(45deg);
+}
+
+.table .type,
+.optional,
+.empty,
+.details,
+.authorizationDetails {
+  color: var(--docs-muted, var(--ifm-color-emphasis-700));
+}
+
+.required,
+.optional {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+
+.required {
+  padding: 0.07rem 0.33rem;
+  border-radius: 0.25rem;
+  background: var(--docs-selected);
+  color: var(--ifm-color-primary);
+}
+
+.description {
+  white-space: pre-line;
+}
+
+.details {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.details dt,
+.details dd {
+  display: inline;
+  margin: 0;
+}
+
+.details dd {
+  margin-inline-start: 0.28rem;
+}
+
+.details code {
+  padding: 0 0.2rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.description + .details {
+  margin-top: 0.25rem;
+}
+
+.schemaTable .details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+  color: inherit;
+  font-size: inherit;
+}
+
+.schemaTable .details > div {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.schemaTable .details code {
+  padding: 0.06rem 0.3rem;
+  border: 0;
+  background: var(--schema-token-surface);
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.authorizationDetails {
+  margin: -0.75rem 0 1.4rem;
+  font-size: 0.88rem;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .table:not(.schemaTable) :is(th, td) {
+    padding: 0.45rem 0.42rem;
+  }
+}
+
+@container (max-width: 36rem) {
+  .frame .schemaTable {
+    --schema-pad-inline: 0.5rem;
+    --tree-step: 0.8rem;
+    --tree-disclosure: 0.9rem;
+  }
+
+  .schemaTable .fieldColumn {
+    width: 38%;
+  }
+
+  .schemaTable .typeColumn {
+    width: 5.75rem;
+  }
+}

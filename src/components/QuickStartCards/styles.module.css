@@ -1,0 +1,43 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-panel-radius);
+  background: var(--docs-surface);
+}
+
+.card:focus-within {
+  border-color: var(--docs-focus);
+}
+
+.title {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--ifm-color-content-secondary);
+  line-height: 1.6;
+}
+
+.link {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-weight: 600;
+}
+
+@media (max-width: 996px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

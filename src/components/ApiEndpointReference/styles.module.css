@@ -1,0 +1,310 @@
+.reference {
+  min-width: 0;
+}
+
+.reference > h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 3.15vw, 2.85rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.reference > h2 {
+  margin: 1.6rem 0 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.reference > h2:global(#responses) {
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.reference > :global(.api-endpoint-intro) {
+  margin-bottom: 1rem;
+  color: var(--docs-muted);
+}
+
+.reference > :global(.api-endpoint-intro) > :last-child {
+  margin-bottom: 0;
+}
+
+.endpoint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: 3rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.75rem;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-panel-radius);
+  background: var(--docs-surface);
+}
+
+.endpoint > code,
+.reference :global(.api-response-heading) code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.endpoint > code {
+  flex: 1 1 min(18rem, 74%);
+  min-width: 0;
+}
+
+.endpointActions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+}
+
+.method {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.18rem 0.48rem;
+  border-radius: 0.35rem;
+  background: var(--docs-hover);
+  color: var(--ifm-color-content);
+  font: 700 0.825rem/1.35 var(--ifm-font-family-monospace);
+  white-space: nowrap;
+}
+
+.method[data-method='GET'],
+.reference :global(.api-response-heading) > h3 {
+  background: #e3f5ea;
+  color: #176745;
+}
+
+.method[data-method='POST'],
+.method[data-method='PUT'],
+.method[data-method='PATCH'] {
+  background: var(--docs-selected);
+  color: var(--ifm-color-primary);
+}
+
+.method[data-method='DELETE'] {
+  background: #fce8ea;
+  color: #9e2f39;
+}
+
+:global([data-theme='dark']) .method[data-method='GET'],
+:global([data-theme='dark']) .reference :global(.api-response-heading) > h3 {
+  background: #193b2f;
+  color: #a3ebc9;
+}
+
+:global([data-theme='dark']) .method[data-method='DELETE'] {
+  background: #4b262b;
+  color: #ffc0c3;
+}
+
+.reference :global(.api-response-heading) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.reference :global(.api-response-heading) > h3 {
+  position: relative;
+  flex-shrink: 0;
+  min-inline-size: 3.25rem;
+  margin: 0;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.4rem;
+  font: 600 1rem/1.35 var(--ifm-font-family-base);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.reference :global(.api-response-heading) > h3 > :global(.hash-link) {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.15rem;
+  padding: 0;
+  color: inherit;
+  font-size: 0.6em;
+  transform: translateY(-50%);
+}
+
+.reference :global(.api-response-heading) > p {
+  margin: 0;
+}
+
+.reference :global(.api-response-heading) code {
+  color: var(--ifm-color-content);
+  font: 500 1rem/1.4 var(--ifm-font-family-base);
+}
+
+.responseTabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.15rem;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.responseTabs > button {
+  margin-bottom: -1px;
+  padding: 0.45rem 0.15rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--docs-muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.responseTabs > button:hover {
+  color: var(--ifm-color-content);
+}
+
+.responseTabs > button[aria-selected='true'] {
+  border-bottom-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  font-weight: 650;
+}
+
+.panel {
+  min-width: 0;
+  margin: 0.65rem 0 1.3rem;
+  overflow: hidden;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-panel-radius);
+  background: var(--docs-surface);
+}
+
+.panelHeader,
+.panelContext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.panelHeader {
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem 0.45rem 0.875rem;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.panelContext {
+  min-width: 0;
+}
+
+.format {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.exampleSource {
+  color: var(--docs-muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.4rem;
+  background: var(--docs-canvas);
+  color: var(--ifm-color-content);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.panel .code {
+  margin: 0;
+  padding: 0.875rem;
+  border-radius: 0;
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.875rem/1.6 var(--ifm-font-family-monospace);
+}
+
+.panel .code > code {
+  color: inherit;
+  font: inherit;
+  white-space: inherit;
+}
+
+.testLink,
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.testLink {
+  border-color: var(--docs-action);
+  background: var(--docs-action);
+  color: var(--docs-action-text);
+}
+
+.testLink:hover {
+  border-color: var(--docs-action-hover);
+  background: var(--docs-action-hover);
+  color: var(--docs-action-text);
+  text-decoration: none;
+}
+
+.copyControl {
+  flex: 0 0 auto;
+}
+
+.copyButton {
+  background: transparent;
+  color: var(--docs-muted);
+}
+
+.copyButton:hover {
+  background: var(--docs-hover);
+  color: var(--ifm-color-content);
+}
+
+.copyButton svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.testLink:focus-visible,
+.copyButton:focus-visible,
+.select:focus-visible,
+.responseTabs > button:focus-visible {
+  outline: 2px solid var(--docs-focus);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
